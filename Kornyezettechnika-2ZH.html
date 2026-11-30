@@ -1,0 +1,517 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Környezettechnika – 2. ZH gyakorló</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: egyoszlopos laborjegyzőkönyv-hangulat, felül a kérdéssáv (mint az eredeti teszt számozott fülei), alatta a kérdéskártya. */
+:root {
+  --bg: #F2F6F7;
+  --surface: #FFFFFF;
+  --ink: #102A30;
+  --muted: #566D74;
+  --line: #D3DFE2;
+  --accent: #0B7A85;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1F1F3;
+  --good: #1B7F4B;
+  --good-bg: #E3F4EA;
+  --bad: #B3392F;
+  --bad-bg: #FBE9E7;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0C1A1E;
+  --surface: #132429;
+  --ink: #E6F0F2;
+  --muted: #93AAB0;
+  --line: #264047;
+  --accent: #4CC3CF;
+  --accent-ink: #06262A;
+  --accent-soft: #14343A;
+  --good: #5FD08F;
+  --good-bg: #12301F;
+  --bad: #FF8A7F;
+  --bad-bg: #3A1B18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.theme-btn {
+  font: inherit; font-size: 13px; color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+}
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 3.6vw, 25px); line-height: 1.25; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 60ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.group-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* beállítások */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.chip span {
+  display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 12px; border: 1.5px solid var(--line);
+  border-radius: 6px; font-size: 15px; background: var(--surface);
+}
+.chip span small { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.chip input:checked + span { border-color: var(--accent); background: var(--accent-soft); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; }
+.switch input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+
+.btn {
+  font: inherit; font-weight: 600; font-size: 15px; border-radius: 6px; padding: 11px 18px; cursor: pointer;
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* kérdéssáv */
+.strip { display: flex; gap: 2px; }
+.strip i { flex: 1; height: 6px; min-width: 0; border-radius: 1px; background: var(--line); }
+.strip i.ok { background: var(--good); }
+.strip i.bad { background: var(--bad); }
+.strip i.cur { background: var(--accent); }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* válaszok */
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%;
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; cursor: pointer; min-height: 48px;
+}
+.opt .key { font-family: var(--font-mono); font-size: 12px; width: 24px; height: 24px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); margin-top: 1px; }
+.opt .txt { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) { .opt:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); } }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--good); background: var(--good-bg); }
+.opt.correct .key { background: var(--good); border-color: var(--good); color: var(--surface); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.opt.dim { opacity: .6; }
+.feedback { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px; }
+.feedback.ok { border-color: var(--good); }
+.feedback.bad { border-color: var(--bad); }
+.feedback strong { font-weight: 600; }
+.feedback .why { color: var(--muted); font-size: 15px; }
+
+/* eredmény */
+.score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.score b { font-family: var(--font-display); font-size: clamp(52px, 12vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.score span { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.bar { height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); }
+.missed { display: flex; flex-direction: column; gap: 14px; }
+.miss { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.miss .q { font-weight: 600; }
+.miss .yours { color: var(--bad); font-size: 15px; }
+.miss .right { color: var(--good); font-size: 15px; }
+.miss .note { color: var(--muted); font-size: 14px; }
+.foot { font-size: 13px; color: var(--muted); max-width: 64ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar > div { transition: width .5s ease; }
+}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Környezettechnika · 2. ZH</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Téma váltása">Sötét téma</button>
+  </div>
+  <main id="app"></main>
+  <p class="foot">A „korábbi ZH” jelölésű kérdések és helyes válaszaik egy korábbi ZH átiratából (atirat_helyes_megoldasokkal.txt) származnak. A többi kérdést az 5–10. előadás diasorai (ivóvízkezelés, szennyvíztisztítás, iszapkezelés, hulladékkezelés, energiatermelés, zajvédelem) alapján írtuk, a diák végén szereplő „Példák a ZH tesztkérdéseire” mintájára.</p>
+</div>
+
+<script>
+const TESTS = { 1: "Ivóvízkezelés", 2: "Szennyvíztisztítás", 3: "Szennyvíziszap", 4: "Hulladékkezelés", 5: "Energiatermelés", 6: "Zaj- és rezgésvédelem", 7: "Légkör, levegő" };
+
+/* Q(téma, kérdés, helyes válasz, [hibás válaszok], magyarázat, eredeti ZH-kérdés?) */
+const Q = (t, q, correct, wrong, why, orig) => ({ t, q, correct, wrong, why, orig: !!orig });
+const BANK = [
+  /* ================= Ivóvízkezelés ================= */
+  Q(1, "Melyik egy valós negatív (hátrányos) tulajdonság a klórgázos vízfertőtlenítés kapcsán?", "A szerves vegyületekkel is reakcióba lép.",
+    ["A vas és a mangán ionok oxidálására is alkalmas az adagolás.", "Nehezen szabályozható az adagolás.", "Csak helyi (nem tartós) fertőtlenítő hatása van."],
+    "A klór a szerves anyagokkal (humin-, fulvinsavak) is reagál, így egészségkárosító trihalometánok (THM) képződhetnek. A Fe/Mn oxidálása előny, az adagolás jól szabályozható, és hatása a hálózatban is érvényesül.", true),
+  Q(1, "Melyik egy valós negatív (hátrányos) tulajdonság a klórgázos vízfertőtlenítés kapcsán? (B lap)", "Trihalometánok képződhetnek.",
+    ["A vas és mangán ionok oxidálására is alkalmas az adagolás.", "Nehezen szabályozható az adagolás.", "Drága módszer."],
+    "A klórozás olcsó, jól szabályozható, és a Fe(II)/Mn(II) oxidálása előnyös. Hátránya, hogy szerves anyagok jelenlétében rákkeltő trihalometánok (pl. kloroform) képződhetnek (határérték: 50 µg/L).", true),
+  Q(1, "Melyik sorban látja a ~7-8-as pH-n, klórgázzal kivitelezett vízfertőtlenítés jellemző hatóanyagait?", "hipoklórossav és hipoklorit-ionok",
+    ["oldott Cl₂ és hipoklórossav", "oldott Cl₂, klorát-, klorit- és hipoklorit ionok", "csak a klorát- és a klorit- ionok"],
+    "A klór a vízben hipoklórossavvá (HOCl) és sósavvá alakul, a HOCl pedig pH-függően hipoklorit-ionná (OCl⁻) disszociál. Ez a kettő a „szabad aktív klór”. Oldott Cl₂ csak pH≈5 alatt jelentős, klorit pedig csak klór-dioxidos kezelésnél képződik.", true),
+  Q(1, "Jellemzően milyen gázok szabadulhatnak fel a mélységi rétegvizekből a kitermelésüket követően?", "metán és szén-dioxid",
+    ["Klórgáz és hidrazin", "klórgáz és szén-dioxid", "hidrazin és metán", "metán és ózon", "szén-dioxid és hidrazin", "ózon és hidrazin"],
+    "A mélységi vizekben nagy nyomáson sok metán oldódhat be (Henry-törvény), a karsztvizekben pedig magas lehet a CO₂ (agresszív víz). Ezért ilyenkor a tisztítás első lépése a gáztalanítás. A hidrazint az oxigén kémiai eltávolítására adagolják.", true),
+  Q(1, "Mit jelent a koaguláció a vízkezelésben?", "A kolloid részecskék destabilizálása a köztük lévő taszítóerők csökkentésével (töltéssemlegesítés).",
+    ["A destabilizált részecskék további összekapcsolódása nagyobb pelyhekké, halmazokká.", "A kolloid részecskék stabilizálása a köztük lévő taszítóerők növelésével (töltésfelvitel).", "A kialakult pelyhek eltávolítása ülepítéssel vagy szűréssel a tisztított vízből."],
+    "Koaguláció = destabilizálás (töltéssemlegesítés, pl. Fe- vagy Al-sókkal). Flokkuláció = a destabilizált részecskék pelyhekké kapcsolódása. A koagulálás + flokkulálás + fázisszétválasztás együtt a derítés."),
+  Q(1, "Mit jelent a homokszűrők esetében az áttörési idő?", "Az az idő, amíg a teljes rétegvastagság telítődik, és a szűrletben határérték feletti koncentrációban megjelenik a szennyezés.",
+    ["Az az idő, amíg a szűrő ellenállása annyira megnő, hogy a tervezett térfogatáram már nem tartható fenn.", "Az az idő, amíg a réteg felső része telítődik, de a szűrlet szennyezőtartalma még határérték alatt marad.", "Az az idő, amíg a visszamosás után a szűrő újra eléri a tervezett tisztítási hatékonyságot."],
+    "Áttörési idő: a szennyezés „áttör” a szűrőn, megjelenik a szűrletben. A túlzott ellenállás-növekedés az eltömődési idő. Az üzemeltetési optimum az, ha az áttörési idő ≈ eltömődési idő."),
+  Q(1, "Melyik folyamat kulcsfontosságú a vizek vastartalmának csökkentéséhez?", "A Fe(II) oxidálása Fe(III)-má, majd a hidroxid-csapadék fázisszétválasztása.",
+    ["A Fe(III) redukálása Fe(II)-vé, majd a hidroxid-csapadék fázisszétválasztása.", "A Fe(II) oxidálása Fe(III)-má, majd a keletkező ionok komplexbe vitele.", "A Fe(III) redukálása Fe(II)-vé, majd az ionok megkötése zeolitokon."],
+    "A reduktív (mélységi) vizekben oldott Fe(II) van. Ezt (levegőztetéssel vagy erősebb oxidálószerrel) Fe(III)-má oxidálják, ami vas(III)-hidroxid csapadékként kiválik, és ülepítéssel/szűréssel eltávolítható. Az ivóvíz megengedett vastartalma 0,2 mg/L."),
+  Q(1, "Melyik sor igaz az ivóvíz arzénmentesítésére?", "Az As(III)-at előbb As(V)-té kell oxidálni; az EU-s határérték 10 µg/L.",
+    ["Az As(V)-öt előbb As(III)-má kell redukálni; az EU-s határérték 10 µg/L.", "Az As(III)-at előbb As(V)-té kell oxidálni; az EU-s határérték 50 µg/L.", "Az As(V)-öt előbb As(III)-má kell redukálni; az EU-s határérték 50 µg/L."],
+    "Az arzenát (As(V)) sokkal jobban eltávolítható (koagulációval, adszorpcióval), ezért az arzenitet (As(III)) oxidálni kell (pl. klórral, KMnO₄-tel). Az EU-s határérték 10 µg/L; Magyarországon korábban 50 µg/L volt."),
+  Q(1, "Melyik sorban látja a klór-dioxidos vízfertőtlenítés valós előnyeit a klórgáz bevezetésével végzett fertőtlenítéshez viszonyítva?", "Erősebb fertőtlenítő hatás, kevésbé pH-függő, hosszabb felezési idő, nem képez THM-et.",
+    ["Erősebb fertőtlenítő hatás, kevésbé pH-függő, nem robbanásveszélyes, nem képez kloritot.", "Gyengébb fertőtlenítő hatás, de palackban szállítható, olcsó, és nem képez THM-et.", "Erősebb fertőtlenítő hatás, erősen pH-függő, rövidebb felezési idő, nem képez THM-et."],
+    "A ClO₂ nagyon erős oxidálószer (a biofilmet is lebontja → Legionella ellen), kevésbé függ a pH-tól, hosszabb a felezési ideje, és nem képez klóramint/THM-et. Viszont robbanásveszélyes, helyben kell előállítani, és klorit képződik (ez csak a ClO₂-ra jellemző)."),
+  Q(1, "Melyik nem igaz az UV-sugárzással kivitelezett vízfertőtlenítésre?", "Hatása a teljes vízhálózatban is érvényesül, így utóklórozás nem szükséges.",
+    ["A DNS roncsolásával fejti ki a fertőtlenítő hatását.", "Nem képződnek klórszármazékok, például trihalometánok.", "Hatékonysága nem függ a víz pH-jától és a jelen lévő ionoktól."],
+    "Az UV-fertőtlenítésnek csak helyi hatása van (néhány cm-es rétegben hat), a hálózatban nem véd az újrafertőződés ellen. Előnye, hogy nincs vegyszer, nincs melléktermék, nem színez, nem szagosít; hátránya, hogy drága."),
+  Q(1, "Melyik a Katadyn-eljárás valós hátránya?", "Magas kloridtartalomnál AgCl csapadék képződik, ami rontja a hatékonyságot.",
+    ["Megváltoztatja a víz színét, szagát és ízét, ezért utókezelés szükséges.", "Csak rövid ideig hat, ezért folyamatos ezüstadagolásra van szükség.", "Csak a baktériumokra hat, a gombákra és a vírusokra nem."],
+    "A Katadyn-eljárás ezüstionokkal fertőtlenít: olcsó (kb. 1 g Ag / 100 m³ víz), hosszan tartó hatású, nem változtatja a színt, szagot, ízt, és baktérium-, gomba- és vírusölő. Kloridos vízben azonban AgCl csapadék válik ki."),
+
+  /* ================= Szennyvíztisztítás ================= */
+  Q(2, "Mit jelent a közműolló kifejezés?", "A vezetékes vízellátásban és a szennyvízelvezetésben részesülő lakosság különbsége.",
+    ["A vezetékes ivóvízhálózatba betáplált, és az értékesített vízmennyiségek közötti különbség.", "A vízcsőhálózatba betáplált és a csatornák által összegyűjtött vízmennyiségek közötti különbség.", "A szennyvízelvezetésben részesülő és nem részesülő lakosság hányadosa."],
+    "A (másodlagos) közműolló a vezetékes ivóvízzel ellátott és a csatornázott lakosság (lakások) aránya közötti különbség. Az elsődleges közműolló az 1 km ivóvízvezetékre jutó csatornahossz.", true),
+  Q(2, "Mit jelent az „1 lakosegyenérték” kifejezés a szennyvizek vonatkozásában?", "Az a szervesanyag mennyiség, melyhez 60 g biokémiai oxigén igény (BOI) társul.",
+    ["Az a sókoncentráció, melyhez 60 g biokémiai oxigén igény (BOI) társul.", "Az a szervesanyag mennyiség, melyhez 60 g teljes szerves széntartalom (TOC) társul.", "Az a sókoncentráció, melyhez 60 g kémiai oxigénigény (KOI) társul."],
+    "1 LE: egy lakos napi szennyvizében lévő szerves anyag, amelynek lebontásához 60 g (BOI₅) oxigén szükséges. Szennyvíztisztítók méretezésére használják.", true),
+  Q(2, "Melyik sorban látja a helyes információkat a vizek nitrogénszennyezéseinek eltávolítása kapcsán?", "Aerob nitrifikálás, majd anaerob/anoxiás denitrifikáció szervesanyagok jelenlétében.",
+    ["Anaerob/anoxiás nitrifikálás és aerob denitrifikáció szervesanyagok jelenléte nélkül.", "Aerob nitrifikálás, majd anaerob/anoxiás denitrifikáció szervesanyagok jelenléte nélkül.", "Anaerob/anoxiás nitrifikálás és aerob denitrifikáció szervesanyagok jelenlétében."],
+    "A nitrifikáció (NH₄⁺ → NO₂⁻ → NO₃⁻) oxigénigényes, aerob folyamat. A denitrifikáció (NO₃⁻ → N₂) anoxiás közegben zajlik, és a baktériumoknak szerves szénforrás kell hozzá.", true),
+  Q(2, "Az alábbiak közül melyik a leghatékonyabb foszforeltávolítási módszer a szennyvízkezelésben?", "Biológiai kezelést követő kicsapatás.",
+    ["Kémiai oxidációt követő biológiai kezelés.", "Biológiai lebontás ártalmatlan szerves foszfáttá.", "Kicsapatást követő biológiai kezelés."],
+    "A biológiai tisztítás a szerves foszforvegyületeket ortofoszfáttá alakítja, ami sokkal könnyebben kicsapható (Al-, Fe-sókkal, mésszel). Ezért az utókicsapatás a leghatékonyabb; a biológiai foszforeltávolítás önmagában csak kb. 20–35%-os.", true),
+  Q(2, "Melyik sorban lát kizárólag ún. AOP eljárásokat?", "Fenton-reakció, foto-Fenton, heterogén fotokatalízis, peroxon",
+    ["Fenton-reakció, klórozás, heterogén fotokatalízis, peroxon", "Flotálás, foto-Fenton, VUV-fotolízis, peroxon", "Fenton-reakció, Katadyn-eljárás, heterogén fotokatalízis, derítés"],
+    "Az AOP-k (nagyhatékonyságú oxidációs eljárások) reaktív gyökök (főleg ·OH) generálásán alapulnak: Fenton és foto-Fenton, UV/H₂O₂ és VUV-fotolízis, ózonos eljárások (peroxon: O₃ + H₂O₂), heterogén fotokatalízis (TiO₂). A klórozás, Katadyn, flotálás, derítés nem ilyen.", true),
+  Q(2, "Melyik egy valós pozitívuma az elválasztott szennyvíz csatornarendszereknek?", "Kiegyenlített a tisztítótelep hidraulikai és szennyezőanyag-terhelése.",
+    ["Egyszerűbb és olcsóbb a rendszer építése, fenntartása és üzemeltetése.", "Kisebb a helyigénye és kisebb a beruházási költsége.", "Kisebb lejtéssel tervezhető, így kevesebb átemelési pont kell."],
+    "Elválasztott rendszer: a szennyvíz és a csapadékvíz külön csatornában megy. Előnyei: kiegyenlített terhelés, gazdaságosabb szelvényméret, kisebb feliszapolódás, könnyebb bővíthetőség. Hátránya a nagyobb lejtés (több átemelés) és a költségesebb építés, üzemeltetés. Az egyszerűség és a kisebb helyigény az egyesített rendszer előnye."),
+  Q(2, "Melyik sor jellemzi a harmadlagos (III. rendű) szennyvízkezelést?", "Fizikai-kémiai eljárások a foszfor, a biológiailag nem bontható szerves anyagok és a mikroszennyezők eltávolítására.",
+    ["A nem oldott, durva és finom lebegőanyagok mechanikus eltávolítása rácsokkal, homokfogókkal és ülepítőkkel.", "Az oldott szerves anyagok és a nitrogénszennyezők biológiai úton történő átalakítása, lebontása.", "Fizikai-kémiai eljárások a durva lebegőanyagok, a homok és az úszó zsírok eltávolítására."],
+    "I. rendű: mechanikai tisztítás (lebegőanyagok). II. rendű: biológiai tisztítás (szerves anyag, nitrogén, részben foszfor). III. rendű: kicsapatás, szűrés (membrán), adszorpció, ioncsere, oxidáció – foszforra, perzisztens szerves anyagokra, mikroszennyezőkre, patogénekre."),
+  Q(2, "Mekkora részecskék leválasztására alkalmasak jellemzően az ún. homokfogók?", "A 0,2 mm-nél nagyobb, nem pelyhesedő (ásványi) szemcsék",
+    ["A 0,2 mm-nél kisebb, pelyhesíthető lebegőanyagok", "A 0,02 mm-nél kisebb kolloid részecskék", "A 20 mm-nél nagyobb úszó és lebegő szennyezések"],
+    "A homokfogók a 0,2 mm-nél nagyobb ásványi szemcséket ülepítik ki (kb. 0,3 m/s átfolyás, 2–5 perc tartózkodási idő). A kisebb és pelyhesíthető anyagok az ülepítőkben válnak le, a durva úszó szennyezést a rácsok fogják fel."),
+  Q(2, "Melyik sor igaz a Dorr-ülepítőre?", "Radiális átfolyású, kör alaprajzú ülepítő, forgókotróval.",
+    ["Hosszanti átfolyású, négyszög alaprajzú ülepítő, gépi kotróval.", "Függőleges áramlású, ülepítő kúpos kialakítású medence.", "Radiális átfolyású, négyszög alaprajzú ülepítő, láncos kotróval."],
+    "Dorr-ülepítő: sugárirányú átfolyás, kör alaprajz, forgókotró tolja az iszapot a zsompba (kb. 40 m átmérő felett a szél zavar). Lipcsei: hosszanti átfolyású, négyszög alaprajzú. Dortmundi: függőleges áramlású (kúpos)."),
+  Q(2, "Melyik sor nem igaz az eleveniszapos szennyvízkezelésre?", "A mikroorganizmusok nagy felületű hordozón rögzített biofilm formájában vannak jelen.",
+    ["A levegő befúvatása a folyamat igen energiaigényes lépése.", "Az iszap egy részét fölösiszapként folyamatosan el kell távolítani.", "Az iszap egy részét a megfelelő iszapkoncentráció érdekében recirkuláltatni kell."],
+    "Az eleveniszapos medencében a baktériumok szuszpendált pelyhekben lebegnek, amit a levegőztetés kever és lát el oxigénnel. A rögzített biofilm a csepegtetőtestes kezelésre jellemző."),
+  Q(2, "Melyik a nitrifikáció helyes lefolyása?", "NH₄⁺ → NO₂⁻ → NO₃⁻ (előbb Nitrosomonas, majd Nitrobacter)",
+    ["NH₄⁺ → NO₃⁻ → NO₂⁻ (előbb Nitrobacter, majd Nitrosomonas)", "NO₃⁻ → NO₂⁻ → N₂ (előbb Nitrosomonas, majd Nitrobacter)", "NH₄⁺ → NO₂⁻ → NO₃⁻ (előbb Nitrobacter, majd Nitrosomonas)"],
+    "A nitrifikáció aerob: a Nitrosomonas az ammóniumot nitritté, a Nitrobacter a nitritet nitráttá oxidálja. A NO₃⁻ → N₂ átalakulás a denitrifikáció (pl. Pseudomonas, Micrococcus)."),
+  Q(2, "Melyik sor párosítható a Fenton-reakcióhoz?", "Fe(II)-szulfát és H₂O₂ savas közegben (pH ≈ 3–4), hidroxilgyökök képződésével.",
+    ["Fe(III)-szulfát és ózon lúgos közegben (pH ≈ 10), hidroxilgyökök képződésével.", "Fe(II)-szulfát és H₂O₂ lúgos közegben (pH ≈ 9–10), klórgyökök képződésével.", "TiO₂ nanorészecskék és UV-fény, elektron-lyuk párok képződésével."],
+    "Fenton: Fe²⁺ + H₂O₂ → Fe³⁺ + OH⁻ + ·OH, savas közegben (pH 3–4); főleg ipari szennyvizekre. A foto-Fenton UV/VIS fénnyel gyorsítja a Fe²⁺ regenerálódását. A TiO₂ + UV a heterogén fotokatalízis."),
+
+  /* ================= Szennyvíziszap ================= */
+  Q(3, "Fejezze be helyesen a mondatot: A komposztálás ...", "hőtermelődéssel jár.",
+    ["fűtést igényel.", "állandó hőmérsékleten megy végbe.", "anaerob körülményeket igényel."],
+    "A komposztálás aerob, autotermikus folyamat: a rendszerben hő képződik (akár 70 °C), fűtés nem kell. A hőmérséklet szakaszonként változik (mezofil → termofil → átalakulási → érési szakasz).", true),
+  Q(3, "Melyik a helyes sorrendje a biogázfejlesztés szakaszainak?", "hidrolízis - savképződés - ecetsavképződés - metánképződés",
+    ["hidrolízis - metánképződés - ecetsavképződés - hidrogén képződés", "savképződés - hidrolízis - ecetsavképződés - metánképződés", "savképződés - ecetsavképződés - hidrolízis - metánképződés"],
+    "Az anaerob lebontás négy fázisa: 1. hidrolízis, 2. savképződés (acidogenezis), 3. ecetsavképződés (acetogenezis), 4. metánképződés (metanogenezis). A biogáz kb. 70% metán és 30% CO₂.", true),
+  Q(3, "Melyik sor igaz a szennyvíziszapok összetételére?", "Szárazanyag-tartalmuk mindössze 2–6%, és a szerves anyag tartalmuk a tisztítás után is magas marad.",
+    ["Szárazanyag-tartalmuk mindössze 2–6%, és a szerves anyag tartalmuk a tisztítás után elhanyagolható.", "Szárazanyag-tartalmuk 40–50%, és a szerves anyag tartalmuk a tisztítás után is magas marad.", "Szárazanyag-tartalmuk 40–50%, és a szerves anyag tartalmuk a tisztítás után elhanyagolható."],
+    "A keletkező szennyvíziszap 94–98%-a víz, ezért sűríteni, vízteleníteni kell. A szerves anyag tartalom magas marad, ezért mezőgazdasági szempontból értékes, de nehézfémeket, kórokozókat is tartalmazhat."),
+  Q(3, "Az alábbi iszapsűrítő/víztelenítő módszerek közül melyikkel érhető el a legnagyobb szárazanyag-tartalom?", "Keretes szűrőprés",
+    ["Gravitációs sűrítő", "Dobsűrítő", "Vákuum-dobszűrő"],
+    "Kb. szárazanyag-tartalmak: gravitációs és flotációs sűrítő 8–15%, dobsűrítő 8–10%, vákuum-dobszűrő 20–35%, szalagszűrőprés és centrifuga 25–40%, keretes szűrőprés 35–40%."),
+  Q(3, "Milyen pH-tartomány lehet megfelelő a biogázfejlesztéshez?", "6,8–7,4",
+    ["4,5–5,5", "8,5–9,5", "5,5–6,5"],
+    "A biogázfejlesztés optimuma pH 6,8–7,4; a metanogén baktériumok a legérzékenyebbek a pH változására. További feltételek: 30–60 °C (fűtés kell), C:N ≈ 20–30:1, 10–30 nap tartózkodási idő, oxigén kizárása."),
+  Q(3, "Melyik sor igaz a komposztdepóniáknál alkalmazott membránborítás (pl. GORE-cover) kapcsán?", "Szemipermeábilis: a csapadékot kizárja, de a gázcserét lehetővé teszi.",
+    ["Gázzáró: a csapadékot és az oxigént is kizárja, így anaerob bomlás zajlik.", "Vízáteresztő: a csapadékot átengedi, hogy fenntartsa a nedvességtartalmat.", "Hőszigetelő: az oxigént kizárja, így elkerülhető a túlmelegedés."],
+    "A szemipermeábilis membrán megvédi a prizmát a csapadéktól, a szagok kijutását is mérsékli, de az aerob folyamathoz szükséges gázcsere megmarad. A levegőztetést perforált csöveken, hő- és oxigénszondás szabályozással végzik."),
+  Q(3, "Melyik nem egy valós előnye a szennyvíziszapok égetésének?", "Kis telepeken is alacsony költséggel üzemeltethető.",
+    ["Biológiailag nem bontható anyagokra is alkalmazható.", "Jelentős térfogatcsökkenéssel jár, és a végtermék nem fertőzött.", "A felszabaduló hőenergia visszanyerhető."],
+    "Az iszapégetés előnyei: nem bontható és toxikus anyagokra is jó, nagy térfogatcsökkenés, kis helyigény, steril végtermék, hővisszanyerés. Hátrányai: a hamut el kell szállítani, légszennyezés (füstgáztisztítás kell), és kis telepeken magasak a költségek."),
+
+  /* ================= Hulladékkezelés ================= */
+  Q(4, "Melyik hulladékégetési hőmérsékletet alkalmazná a dioxin-képződés visszaszorításához?", "1120 °C",
+    ["1080 °C", "980 °C", "820 °C"],
+    "A dioxinok képződésének a 300–800 °C kedvez. Klórtartalmú hulladékok égetésekor legalább 1100 °C és legalább 2 másodperc tartózkodási idő az előírás, így csak az 1120 °C felel meg.", true),
+  Q(4, "Az alábbiak közül melyikre alkalmas egy mágneses szeparátor?", "Vastartalmú hulladékok és a műanyagok szétválasztására.",
+    ["Az üveg és az alumínium hulladékok szétválasztására.", "A színesfémek és a nemesfémek szétválasztására.", "Az alumínium és műanyag hulladékok szétválasztására."],
+    "A mágneses szeparátor a ferromágneses (vas) anyagokat vonzza. Az alumínium, a színesfémek, az üveg és a műanyag nem mágnesezhető; az Al és a műanyag indukciós (Eddy-áramú) szeparátorral választható szét.", true),
+  Q(4, "Melyik nem jellemző az ún. gumiaszfaltokra?", "zajosabbak",
+    ["kevésbé repedeznek", "jobb a tapadásuk", "kevésbé nyomvályúsodnak"],
+    "A gumiaszfaltban a bitumen egy részét (min. 15%-át) gumiőrlemény helyettesíti. Tartósabbak, kevésbé repedeznek és nyomvályúsodnak, jobb a tapadásuk, és kisebb rajtuk a menetzaj.", true),
+  Q(4, "Melyik hulladékégető alkalmasabb veszélyes hulladékok égetésére?", "A forgódobos kemence.",
+    ["A rostélytüzelésű berendezések.", "Egyik sem alkalmas az alacsony hőmérséklet miatt.", "Mindkettő egyformán alkalmazható, nincs köztük különbség ilyen szempontból."],
+    "A forgódobos kemencében magasabb a hőmérséklet és jobb a kiégés, folyékony/pasztaszerű hulladék is égethető, ezért veszélyes ipari, vegyszer- és kórházi hulladékokra előnyös. A kommunális hulladékot főleg rostélytüzelésben égetik.", true),
+  Q(4, "Hány csurgalékvíz gyűjtő réteget kell kialakítani a hulladéklerakóknál?", "„Inert” és „nem veszélyes” hulladéklerakónál 1-et, a „veszélyes” hulladéklerakónál 2-t.",
+    ["„Inert” hulladéklerakónál 1-et, minden más esetben 2-t.", "„Inert”-nél 1-et, „nem veszélyes”-nél 2-t, „veszélyes” hulladéklerakónál pedig 3-at.", "Mindig kettőt kell kialakítani."],
+    "Veszélyeshulladék-lerakónál 2 szivárgóréteg kell; az alsó kettős célú: jelzi a szigetelés meghibásodását és gyűjt-elvezet. (Inert lerakónál a szivárgóréteg nem is előírt, a nem veszélyes lerakóknál 1 kell.)", true),
+  Q(4, "Melyik sorban látja a korszerű hulladékhierarchia elemeit megfelelő sorrendben?", "megelőzés – újrahasználat – újrahasznosítás – energetikai hasznosítás – lerakás",
+    ["megelőzés – újrahasznosítás – újrahasználat – energetikai hasznosítás – lerakás", "újrahasználat – megelőzés – újrahasznosítás – lerakás – energetikai hasznosítás", "megelőzés – újrahasználat – energetikai hasznosítás – újrahasznosítás – lerakás"],
+    "Az EU által is elfogadott ötlépcsős sorrend: 1. megelőzés (reduce), 2. újrahasználat (reuse, eredeti funkcióban), 3. újrahasznosítás (recycle, anyagában), 4. energetikai hasznosítással egybekötött ártalmatlanítás, 5. szakszerű lerakás."),
+  Q(4, "Melyik igaz a Variopress hulladékgyűjtő járműre?", "Tömörítőlapos, hidraulikus működésű gép, akár 1:5 tömörítési aránnyal.",
+    ["Forgódobos, csigás működésű gép, akár 1:5 tömörítési aránnyal.", "Tömörítőlapos, hidraulikus működésű gép, kb. 1:2 tömörítési aránnyal.", "Forgódobos, csigás működésű gép, kb. 1:2 tömörítési aránnyal."],
+    "Variopress: tartólap + hidraulikusan mozgatott tömörítőlap, akár 1:5 tömörítés. Rotopress: forgódob belső csigával, folyamatos tömörítés és aprítás, kb. 1:2 tömörítési arány."),
+  Q(4, "Az alábbiak közül mire alkalmas egy indukciós (Eddy-áramú) szeparátor?", "A nem mágneses fémek (pl. alumínium, réz) és a nemvezető anyagok szétválasztására.",
+    ["A vastartalmú hulladékok és a nemvezető anyagok szétválasztására.", "A különböző műanyagfajták felületi töltés szerinti szétválasztására.", "Az üveg és a kerámia hulladékok sűrűség szerinti szétválasztására."],
+    "A forgó mágneses rotor a vezető (nem mágneses) fémekben áramot indukál, ezek saját, azonos polaritású mágneses tere taszítást okoz, így „elhajítódnak”. A nemvezető anyagokra (műanyag, fa) nincs hatása. A műanyagok elkülönítésére az elektrosztatikus szeparátor való."),
+  Q(4, "Melyik sorban látja a Tetra Pak dobozok összetételét?", "kb. 75% papír, 20% polietilén, 5% alumínium",
+    ["kb. 75% polietilén, 20% papír, 5% alumínium", "kb. 75% papír, 20% alumínium, 5% polietilén", "kb. 50% papír, 25% polietilén, 25% alumínium"],
+    "A Tetra Pak kb. 75% papír (jellemzően újrapapír), kb. 20% PE és 4–5% Al. Az 5–6 réteg szétválasztása energiaigényes, ezért bár újrahasznosítható, nem igazán környezetbarát."),
+  Q(4, "Melyik állítás nem igaz a hulladéklerakók szigetelése kapcsán?", "A szigetelőrendszer fenékszintje közvetlenül érintkezhet a felszín alatti vízzel.",
+    ["A szigetelőrendszer fenékszintje és a talajvízszint között legalább 1 m távolság kell.", "Vegyes összetételű és veszélyes hulladék lerakónál legalább 2,5 mm vastag geomembrán kell.", "A mesterséges szigetelőréteg permeabilitása jelentősen kisebb legyen, mint a geológiai rétegé."],
+    "Az előírás szerint a szigetelés fenékszintje és a talajvíz között min. 1 m távolság kell. A vegyes és veszélyes lerakónál min. 2,5 mm-es geomembrán és alatta geofizikai monitoringrendszer is szükséges."),
+  Q(4, "Melyik nem igaz a kétlépcsős hulladékgyűjtési és szállítási rendszerekre?", "Rövid (5–10 km-es) szállítási távolságnál éri meg, mert nő a járművek fordulószáma.",
+    ["Nagy (50–100 km-es) szállítási távolságnál, átrakóállomások közbeiktatásával alkalmazzák.", "Az átrakóállomáson a hulladék fellazul, ezért ott újra tömöríteni kell.", "A konténereket nagykapacitású teherjárművekkel vagy vagonokkal szállítják tovább."],
+    "Nagy távolságnál a gyűjtőjárművek fordulószáma (akár napi egyre) lecsökkenne, ezért átrakóállomást iktatnak be, ahol a fellazuló hulladékot újra tömörítik, és nagy kapacitású járművekkel, vagonokkal szállítják tovább."),
+
+  /* ================= Energiatermelés ================= */
+  Q(5, "Mire alkalmasak az atomerőművekben alkalmazott moderátorok?", "a neutronok lassítására, így a láncreakció gyorsítására",
+    ["a neutronok gyorsítására, így a láncreakció gyorsítására", "a neutronok gyorsítására, így a láncreakció lassítására", "a neutronok lassítására, így a láncreakció lassítására"],
+    "Az U-235 hasadása lassú (kis energiájú) neutronokkal sokkal valószínűbb. A moderátor (víz, nehézvíz, grafit) lassítja a hasadáskor keletkező gyors neutronokat, így fenntartja/gyorsítja a láncreakciót. A neutronok elnyelése a szabályozó rudak feladata.", true),
+  Q(5, "Kb. mennyi metán gáz szabadítható fel 1 m³-nyi szilárd halmazállapotú metán-hidrátból?", "200 m³",
+    ["0,5 m³", "200 L", "20 m³"],
+    "1 m³ metán-hidrátból kb. 200 m³ metán szabadulhat fel. A metán a vízmolekulák hidrogénkötéses térhálójának üregeibe zárva van; magasabb hőmérsékleten és kisebb nyomáson felszabadul.", true),
+  Q(5, "Hogyan dúsítják az uránt?", "Gázfázisú anyaggá alakítják az urán-oxidot, majd centrifugálással dúsítják a 235-ös urántartalmat.",
+    ["Szelektív redukciós folyamatokkal dúsítják a 238-as urántartalmat.", "Folyadék fázisú anyaggá alakítják az urán-oxidot, majd centrifugálással dúsítják a 235-ös urántartalmat.", "Gázfázisú anyaggá alakítják az urán-oxidot, majd centrifugálással dúsítják a 238-as urántartalmat.", "Folyadék fázisú anyaggá alakítják az urán-oxidot, majd centrifugálással dúsítják a 234-es urántartalmat.", "Szelektív redukciós folyamatokkal dúsítják a 235-ös urántartalmat."],
+    "Az urán-oxidot gáz halmazállapotú urán-hexafluoriddá (UF₆) alakítják, majd kaszkádba kötött gázcentrifugákkal (vagy gázdiffúzióval) a hasadóképes U-235 arányát a természetes 0,71%-ról 2–4%-ra növelik.", true),
+  Q(5, "Melyik a legnehezebb elem, ami még képződhet a (csillagokban zajló) fúzió során?", "Vas (Fe)",
+    ["Hélium (He)", "Ólom (Pb)", "Urán (U)"],
+    "A vasig a magfúzió energiát termel; a vasnál nehezebb elemek képződése energiát igényel, ezek csak szupernóva-robbanásokban jönnek létre. A földi fúziós kísérletekben deutériumot és tríciumot egyesítenek héliummá.", true),
+  Q(5, "Mire alkalmasak az atomerőművekben alkalmazott szabályozó rudak?", "a neutronok elnyelésére, így a láncreakció szabályozására (lassítására)",
+    ["a neutronok lassítására, így a láncreakció gyorsítására", "a neutronok kibocsátására, így a láncreakció beindítására", "a neutronok elnyelésére, így a láncreakció gyorsítására"],
+    "A szabályozó rudak (kadmium, bóracél) elnyelik a neutronokat. Felülről eresztik be őket a reakciótérbe; a kiemelés mértékével szabályozható a láncreakció és a termelt energia mennyisége."),
+  Q(5, "Melyik nem igaz a metán-hidrátra?", "Magas hőmérsékleten és kis nyomáson stabil, ezért főként sekély, meleg vizekben fordul elő.",
+    ["A vízmolekulák hidrogénkötéses térhálójának üregeibe zárt metánt tartalmaz.", "Magasabb hőmérsékleten és kisebb nyomáson a metán felszabadulhat belőle.", "Óriási készletei vannak, például a Fekete-tenger mélyén is."],
+    "A metán-hidrát (klatrát) alacsony hőmérsékleten és nagy nyomáson stabil (mélytengeri üledékek, permafroszt). Felmelegedéskor vagy nyomáscsökkenéskor a metán felszabadul – ezért nevezik „újabb veszélynek”."),
+  Q(5, "Egy triglicerid molekula átészterezéséhez (biodízelgyártás) hány metanol molekula kell, és mi a melléktermék?", "3 metanol; a melléktermék glicerin",
+    ["1 metanol; a melléktermék glicerin", "3 metanol; a melléktermék etanol", "1 metanol; a melléktermék víz"],
+    "1 triglicerid + 3 MeOH → 3 zsírsav-metilészter (biodízel) + 1 glicerin, lúgos (sav- vagy enzim-) katalízissel. A glicerint sűrűségkülönbség alapján (pl. centrifugálással) választják el, a vegy- és kozmetikai ipar hasznosítja."),
+  Q(5, "Melyik a helyes sorrend a bioetanol gyártása során?", "előkezelés (aprítás) – hidrolízis (cukrosítás) – fermentáció – desztilláció és vízmentesítés",
+    ["előkezelés (aprítás) – fermentáció – hidrolízis (cukrosítás) – desztilláció és vízmentesítés", "hidrolízis (cukrosítás) – előkezelés (aprítás) – desztilláció – fermentáció és vízmentesítés", "előkezelés (aprítás) – hidrolízis (cukrosítás) – desztilláció – fermentáció és vízmentesítés"],
+    "Először aprítják (fajlagos felület növelése), majd a keményítőt/cellulózt cukrokká hidrolizálják, a cukrot élesztővel (pH ≈ 5,5) erjesztik, végül a „nyersszeszt” desztillálják és vízmentesítik."),
+  Q(5, "Melyik módszerrel nem lehet 96% fölé emelni a bioetanol etanoltartalmát?", "Többfokozatú (hagyományos) desztillációval",
+    ["Azeotróp desztillációval (pl. ciklohexán hozzáadásával)", "Membrándesztillációval", "Vízelvonással"],
+    "Az etanol–víz elegy azeotrópot képez, ezért egyszerű, többfokozatú desztillációval legfeljebb kb. 96% érhető el. 99,9%-os tisztasághoz vízelvonás, membrándesztilláció vagy azeotróp desztilláció (benzol, ciklohexán, pentán) kell."),
+  Q(5, "Miért kedvezőek Magyarország geotermikus adottságai?", "Vékony (25–28 km-es) a földkéreg, nagy (kb. 5–7 °C/100 m) a geotermikus gradiens.",
+    ["Vastag (40–45 km-es) a földkéreg, nagy (kb. 5–7 °C/100 m) a geotermikus gradiens.", "Vékony (25–28 km-es) a földkéreg, kicsi (kb. 1–2 °C/100 m) a geotermikus gradiens.", "Vastag (40–45 km-es) a földkéreg, kicsi (kb. 1–2 °C/100 m) a geotermikus gradiens."],
+    "A litoszféra elvékonyodása miatt a kéreg hazánk alatt csak 25–28 km vastag, így nagy a geotermikus gradiens. Gátló tényező a termálvizek magas sótartalma és a vízkőkiválás; a visszasajtolás jellemzően egy kisebb energiájú, felszínhez közelebbi rétegbe történik."),
+
+  /* ================= Zaj- és rezgésvédelem ================= */
+  Q(6, "Hány decibelesnek hallatszik 2 egymás mellett lévő 60 dB-es hangintenzitás szinttel rendelkező zajforrás?", "63",
+    ["61", "75", "120"],
+    "A decibel logaritmikus, ezért a szintek nem adhatók össze egyszerűen. Két azonos intenzitású forrás együtt 3 dB-lel nagyobb szintet ad: 60 + 3 = 63 dB.", true),
+  Q(6, "Az alábbiak közül melyik hangot érezzük a leghangosabbnak?", "4000 Hz, 39 dB",
+    ["50 Hz, 39 dB", "10000 Hz, 40 dB", "50 Hz, 40 dB"],
+    "A fül érzékenysége 3–4 kHz között a legnagyobb, alacsony frekvencián (és 10 kHz felett is) sokkal kisebb. Ezért a 4000 Hz-es, 39 dB-es hang hangosabbnak hat, mint a 40 dB-es 50 Hz-es vagy 10 kHz-es hang (Fletcher–Munson-görbék).", true),
+  Q(6, "Melyik mértékegységet használjuk a hangintenzitáshoz?", "W/m²",
+    ["Pa", "dB", "phon"],
+    "Hangintenzitás: egységnyi felületen egységnyi idő alatt áthaladó hangenergia [W/m²]. A hangnyomás mértékegysége a Pa, a hangintenzitásszinté a dB, a hangosságszinté a phon."),
+  Q(6, "Kb. hány decibeles hang okoz már fájdalomérzetet?", "120 dB",
+    ["90 dB", "160 dB", "65 dB"],
+    "Kb. 90 dB-től átmeneti vagy maradandó hallókárosodás léphet fel, 120 dB a fájdalomküszöb, kb. 160 dB-nél megreped a dobhártya, 175 dB felett halálos is lehet."),
+  Q(6, "Melyik a frekvencia definíciója?", "Az egy másodpercre eső teljes rezgések száma, vagyis a periódusidő reciproka.",
+    ["A hangrezgések által a közegben keltett nyomás nagysága.", "A hang által egy teljes rezgés alatt megtett távolság.", "Az egységnyi felületen, egységnyi idő alatt áthaladó hangenergia."],
+    "Frekvencia: f = 1/T [Hz], ez határozza meg a hangmagasságot. A rezgés alatt megtett távolság a hullámhossz (λ = c/f), a keltett nyomás a hangnyomás [Pa], az áthaladó energia a hangintenzitás [W/m²]."),
+  Q(6, "Melyik sor igaz az infrahangokra?", "16 Hz alatti frekvenciájú hangok, nem halljuk, legfeljebb érezzük őket.",
+    ["16–20 kHz feletti frekvenciájú hangok, nem halljuk, de károsíthatják a szemlencsét.", "16 Hz alatti frekvenciájú hangok, 1 W/m² feletti intenzitásnál fájdalmat okoznak.", "16–20 kHz feletti frekvenciájú hangok, nem halljuk, legfeljebb érezzük őket."],
+    "Infrahang: f < 16 Hz (szél, vihar, nagygépek); figyelemcsökkenést okozhat. Ultrahang: f > 16–20 kHz, nem halljuk, de károsíthatja a szemlencsét, szaruhártyát. Az 1 W/m² feletti „szuperhangok” fájdalmat okoznak."),
+  Q(6, "Mit jelent az imisszió a zajvédelemben?", "A kibocsátott hang környezetben való érzékelése (a hang hatása a befogadónál).",
+    ["A hang kibocsátása a zajforrásból a környezetbe.", "A hang terjedése a forrástól a befogadóig.", "A hang elnyelése zajvédő falakban és szigetelésekben."],
+    "Emisszió = kibocsátás (pl. zajszegény gépekkel csökkenthető), transzmisszió = terjedés (zajvédő falak, ablakok), imisszió = érzékelés a befogadónál (füldugó, fülvédő)."),
+
+  /* ================= Légkör, levegő (korábbi anyag a 2. ZH-n) ================= */
+  Q(7, "Mennyi lenne a légkör O₂ koncentrációja a század végére, ha a CO₂ koncentráció elérné az 500 ppm-et?", "~21%",
+    ["~22%", "~20%", "~5%"],
+    "Az O₂ kb. 21%-os (210 000 ppm) koncentrációjához képest a CO₂ néhány száz ppm-es növekedése elhanyagolható; az égés miatt az O₂-szint legfeljebb kismértékben csökkenhet, növekedni nem fog. (Az eredeti lapon a ~22% volt jelölve, de az helytelen.)", true),
+  Q(7, "Melyik a helyes sorrend a porleválasztás hatékonyságának vonatkozásában?", "porülepítő kamra < ciklon < elektrosztatikus porleválasztás < porszűrők",
+    ["porülepítő kamra < elektrosztatikus porleválasztás < ciklon < porszűrők", "elektrosztatikus porleválasztás < porülepítő kamra < ciklon < porszűrők", "porülepítő kamra < ciklon < porszűrők < elektrosztatikus porleválasztás", "elektrosztatikus porleválasztás < ciklon < porszűrők < porülepítő kamra", "porszűrők < porülepítő kamra < elektrosztatikus porleválasztás < ciklon"],
+    "A gravitációs porülepítő kamra csak a durva port választja le, a ciklon (centrifugális erő) jobb, az elektrosztatikus leválasztó még jobb, a legjobb hatásfokúak a (zsákos, szövet-) porszűrők.", true),
+];
+
+const KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+const app = document.getElementById("app");
+let st = { queue: [], i: 0, results: [], locked: false };
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === "class") el.className = attrs[k];
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] === true) el.setAttribute(k, "");
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k]);
+  }
+  for (const c of kids.flat()) el.append(c instanceof Node ? c : document.createTextNode(c));
+  return el;
+}
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function prep(item) {
+  const opts = shuffle([item.correct, ...item.wrong]);
+  return { ...item, opts, a: opts.indexOf(item.correct) };
+}
+
+/* ---- kezdőképernyő ---- */
+function showStart() {
+  const counts = {};
+  BANK.forEach(b => counts[b.t] = (counts[b.t] || 0) + 1);
+  const boxes = {};
+  const chips = Object.keys(TESTS).map(k => {
+    const inp = h("input", { type: "checkbox", id: "test-" + k, checked: true, onchange: update });
+    boxes[k] = inp;
+    return h("label", { class: "chip" }, inp, h("span", {}, TESTS[k], h("small", {}, counts[k])));
+  });
+  const shuf = h("input", { type: "checkbox", id: "shuffle", checked: true });
+  const go = h("button", { class: "btn", type: "button", id: "startBtn", onclick: () => {
+    start(BANK.filter(b => boxes[b.t].checked), shuf.checked);
+  } }, "Teszt indítása");
+  function update() {
+    const n = BANK.filter(b => boxes[b.t].checked).length;
+    go.disabled = n === 0;
+    go.textContent = n ? `Teszt indítása (${n} kérdés)` : "Válassz legalább egy témakört";
+  }
+  app.replaceChildren(
+    h("div", { class: "card" },
+      h("h1", {}, "2. ZH gyakorló"),
+      h("p", { class: "lead" }, `${BANK.length} feleletválasztós kérdés a 2. ZH anyagából (ivóvízkezelés, szennyvíztisztítás, szennyvíziszap, hulladékkezelés, energiatermelés, zaj). ${BANK.filter(b => b.orig).length} kérdés egy korábbi ZH átiratából való, a többi az előadások alapján készült. Minden válasz után megkapod a helyes megoldást.`),
+      h("div", {},
+        h("div", { class: "group-label", style: "margin-bottom:10px" }, "Témakörök"),
+        h("div", { class: "chips" }, chips)),
+      h("label", { class: "switch", for: "shuffle" }, shuf, "Kérdések sorrendjének keverése"),
+      h("div", { class: "actions" }, go)));
+  update();
+}
+
+function start(items, doShuffle) {
+  const list = doShuffle ? shuffle(items) : items.slice();
+  st = { queue: list.map(prep), i: 0, results: [], locked: false };
+  showQuestion();
+}
+
+/* ---- kérdés ---- */
+function strip() {
+  return h("div", { class: "strip", "aria-hidden": "true" }, st.queue.map((_, i) => {
+    const r = st.results[i];
+    return h("i", { class: r ? (r.ok ? "ok" : "bad") : (i === st.i ? "cur" : "") });
+  }));
+}
+function showQuestion() {
+  const item = st.queue[st.i];
+  st.locked = false;
+  const fb = h("div", { "aria-live": "polite" });
+  const nextBtn = h("button", { class: "btn", type: "button", id: "nextBtn", hidden: true, onclick: next },
+    st.i === st.queue.length - 1 ? "Eredmény megtekintése" : "Következő kérdés");
+  const btns = item.opts.map((o, idx) =>
+    h("button", { class: "opt", type: "button", "data-i": idx, onclick: () => answer(idx) },
+      h("span", { class: "key" }, KEYS[idx]), h("span", { class: "txt" }, o)));
+
+  function answer(idx) {
+    if (st.locked) return;
+    st.locked = true;
+    const ok = idx === item.a;
+    st.results[st.i] = { ok, chosen: item.opts[idx], item };
+    btns.forEach((b, j) => {
+      b.disabled = true;
+      if (j === item.a) b.classList.add("correct");
+      else if (j === idx) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    fb.replaceChildren(h("div", { class: "feedback " + (ok ? "ok" : "bad") },
+      h("strong", {}, ok ? "Helyes." : "Nem talált."),
+      item.why ? h("p", { class: "why" }, item.why) : ""));
+    nextBtn.hidden = false;
+    nextBtn.focus();
+    app.querySelector(".strip").replaceWith(strip());
+  }
+  btns.forEach(b => b._answer = answer);
+  app._btns = btns;
+
+  app.replaceChildren(
+    h("div", { class: "card" },
+      strip(),
+      h("div", { class: "meta" }, h("span", {}, `${st.i + 1} / ${st.queue.length}`), h("span", {}, TESTS[item.t] + (item.orig ? " · korábbi ZH" : ""))),
+      h("h2", {}, item.q),
+      h("div", { class: "opts", role: "group", "aria-label": "Válaszlehetőségek" }, btns),
+      fb,
+      h("div", { class: "actions" }, nextBtn)));
+}
+function next() {
+  if (st.i < st.queue.length - 1) { st.i++; showQuestion(); window.scrollTo({ top: 0 }); }
+  else showResult();
+}
+
+/* ---- eredmény ---- */
+function showResult() {
+  app._btns = null;
+  const total = st.queue.length;
+  const good = st.results.filter(r => r && r.ok).length;
+  const pct = Math.round(good / total * 100);
+  const missed = st.results.filter(r => r && !r.ok);
+  const bar = h("div", { class: "bar", role: "img", "aria-label": pct + " százalék" }, h("div", { style: "width:0%" }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.firstChild.style.width = pct + "%"; }));
+  app.replaceChildren(
+    h("div", { class: "card" },
+      h("div", { class: "eyebrow" }, "Eredmény"),
+      h("div", { class: "score" }, h("b", {}, `${good}/${total}`), h("span", {}, pct + "%")),
+      bar,
+      h("p", { class: "lead" }, missed.length === 0 ? "Hibátlan teszt." : `${missed.length} kérdésre nem a helyes választ adtad. Lent átnézheted őket.`),
+      h("div", { class: "actions" },
+        missed.length ? h("button", { class: "btn", type: "button", onclick: () => start(missed.map(m => m.item), true) }, "Hibás kérdések újra") : "",
+        h("button", { class: "btn ghost", type: "button", onclick: showStart }, "Új teszt")),
+      missed.length ? h("div", { class: "missed" }, missed.map(m =>
+        h("div", { class: "miss" },
+          h("p", { class: "q" }, m.item.q),
+          h("p", { class: "yours" }, "Te ezt választottad: " + m.chosen),
+          h("p", { class: "right" }, "Helyes válasz: " + m.item.correct),
+          m.item.why ? h("p", { class: "note" }, m.item.why) : ""))) : ""));
+  window.scrollTo({ top: 0 });
+}
+
+/* ---- billentyűk ---- */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const btns = app._btns;
+  if (!btns || !document.querySelector(".opts")) return;
+  const k = e.key.toLowerCase();
+  let idx = -1;
+  if (k.length === 1) idx = "12345678".indexOf(k) >= 0 ? "12345678".indexOf(k) : "abcdefgh".indexOf(k);
+  if (idx >= 0 && idx < btns.length && !st.locked) btns[idx]._answer(idx);
+  else if (st.locked && (e.key === "ArrowRight" || (e.key === "Enter" && document.activeElement === document.body))) { e.preventDefault(); next(); }
+});
+
+/* ---- téma (alapértelmezett: világos) ---- */
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t) {
+  if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+  themeBtn.textContent = t === "dark" ? "Világos téma" : "Sötét téma";
+}
+let saved = null;
+try { saved = localStorage.getItem("kt-theme"); } catch (e) {}
+setTheme(saved === "dark" ? "dark" : "light");
+themeBtn.addEventListener("click", () => {
+  const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  setTheme(t);
+  try { localStorage.setItem("kt-theme", t); } catch (e) {}
+});
+
+showStart();
+</script>
+
+</body></html>
