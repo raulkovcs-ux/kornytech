@@ -139,16 +139,16 @@ p { margin: 0; }
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Téma váltása">Sötét téma</button>
   </div>
   <main id="app"></main>
-  <p class="foot">A „feltöltött kérdés” jelölésűek a feltöltött 5–10. diasoros tesztkérdés-gyűjteményből, a „korábbi ZH” jelölésűek egy korábbi ZH átiratából (atirat_helyes_megoldasokkal.txt) származnak, a helyes válaszokkal együtt. A „saját kérdés” jelölésűeket az előadások diasorai alapján írtuk, a diák végén szereplő „Példák a ZH tesztkérdéseire” mintájára. A magyarázatokat utólag írtuk hozzá.</p>
+  <p class="foot">A „feltöltött kérdés” jelölésűek a feltöltött 5–10. diasoros tesztkérdés-gyűjteményből, a „korábbi ZH” jelölésűek egy korábbi ZH átiratából (atirat_helyes_megoldasokkal.txt) származnak, a helyes válaszokkal együtt. A magyarázatokat utólag írtuk hozzá.</p>
 </div>
 
 <script>
 const TESTS = { 1: "Ivóvízkezelés", 2: "Szennyvíztisztítás", 3: "Szennyvíziszap", 4: "Hulladékkezelés", 5: "Energiatermelés", 6: "Zaj- és rezgésvédelem", 7: "Légkör, levegő" };
-const SRC = { doc: "feltöltött kérdés", zh: "korábbi ZH", own: "saját kérdés" };
+const SRC = { doc: "feltöltött kérdés", zh: "korábbi ZH" };
 
-/* src: doc = feltöltött dokumentum (5-10. DIA), zh = korábbi ZH átirata (txt), own = előadások alapján írt kérdés */
+/* src: doc = feltöltött dokumentum (5-10. DIA), zh = korábbi ZH átirata (txt) */
 const mk = src => (t, q, correct, wrong, why) => ({ t, q, correct, wrong, why, src });
-const D = mk("doc"), Z = mk("zh"), O = mk("own");
+const D = mk("doc"), Z = mk("zh");
 
 const BANK = [
   /* ================= Ivóvízkezelés (5. DIA) ================= */
@@ -197,15 +197,6 @@ const BANK = [
   D(1, "Melyik két vegyület alkalmas a kazántápvizek oxigénkoncentrációjának a csökkentésére?", "Hidrazin és Na-szulfit",
     ["Na-szulfát és klór-dioxid (ClO₂)", "Hidrofurán és klór-dioxid (ClO₂)", "Klórgáz (Cl₂) és Na-szulfát"],
     "N₂H₄ + O₂ → N₂ + 2 H₂O (csak N₂ és víz keletkezik, de robbanásveszélyes, rákkeltő). 2 Na₂SO₃ + O₂ → 2 Na₂SO₄ (nő a víz sótartalma). A klór és a ClO₂ oxidálószerek, nem oxigénmegkötők."),
-  O(1, "Mit jelent a homokszűrők esetében az áttörési idő?", "Az az idő, amíg a teljes rétegvastagság telítődik, és a szűrletben határérték feletti koncentrációban megjelenik a szennyezés.",
-    ["Az az idő, amíg a szűrő ellenállása annyira megnő, hogy a tervezett térfogatáram már nem tartható fenn.", "Az az idő, amíg a réteg felső része telítődik, de a szűrlet szennyezőtartalma még határérték alatt marad.", "Az az idő, amíg a visszamosás után a szűrő újra eléri a tervezett tisztítási hatékonyságot."],
-    "Áttörési idő: a szennyezés megjelenik a szűrletben. A túlzott ellenállás-növekedés az eltömődési idő. Az üzemeltetési optimum: áttörési idő ≈ eltömődési idő."),
-  O(1, "Melyik sor igaz az ivóvíz arzénmentesítésére?", "Az As(III)-at előbb As(V)-té kell oxidálni; az EU-s határérték 10 µg/L.",
-    ["Az As(V)-öt előbb As(III)-má kell redukálni; az EU-s határérték 10 µg/L.", "Az As(III)-at előbb As(V)-té kell oxidálni; az EU-s határérték 50 µg/L.", "Az As(V)-öt előbb As(III)-má kell redukálni; az EU-s határérték 50 µg/L."],
-    "Az arzenát (As(V)) sokkal jobban eltávolítható, ezért az arzenitet (As(III)) oxidálni kell (pl. klórral, KMnO₄-tel). Az EU-s határérték 10 µg/L; Magyarországon korábban 50 µg/L volt."),
-  O(1, "Melyik a Katadyn-eljárás valós hátránya?", "Magas kloridtartalomnál AgCl csapadék képződik, ami rontja a hatékonyságot.",
-    ["Megváltoztatja a víz színét, szagát és ízét, ezért utókezelés szükséges.", "Csak rövid ideig hat, ezért folyamatos ezüstadagolásra van szükség.", "Csak a baktériumokra hat, a gombákra és a vírusokra nem."],
-    "A Katadyn-eljárás ezüstionokkal fertőtlenít: olcsó (kb. 1 g Ag / 100 m³ víz), hosszan tartó hatású, nem változtatja a színt, szagot, ízt, baktérium-, gomba- és vírusölő. Kloridos vízben azonban AgCl csapadék válik ki."),
 
   /* ================= Szennyvíztisztítás (6. DIA) ================= */
   D(2, "Melyik nem egy valós ülepítő berendezés?", "Luxemburgi ülepítő",
@@ -265,12 +256,6 @@ const BANK = [
   Z(2, "Mit jelent az „1 lakosegyenérték” kifejezés a szennyvizek vonatkozásában?", "Az a szervesanyag mennyiség, melyhez 60 g biokémiai oxigén igény (BOI) társul.",
     ["Az a sókoncentráció, melyhez 60 g biokémiai oxigén igény (BOI) társul.", "Az a szervesanyag mennyiség, melyhez 60 g teljes szerves széntartalom (TOC) társul.", "Az a sókoncentráció, melyhez 60 g kémiai oxigénigény (KOI) társul."],
     "1 LE: egy lakos napi szennyvizében lévő szerves anyag, amelynek lebontásához 60 g (BOI₅) oxigén szükséges. Szennyvíztisztítók méretezésére használják."),
-  O(2, "Melyik sor nem igaz az eleveniszapos szennyvízkezelésre?", "A mikroorganizmusok nagy felületű hordozón rögzített biofilm formájában vannak jelen.",
-    ["A levegő befúvatása a folyamat igen energiaigényes lépése.", "Az iszap egy részét fölösiszapként folyamatosan el kell távolítani.", "Az iszap egy részét a megfelelő iszapkoncentráció érdekében recirkuláltatni kell."],
-    "Az eleveniszapos medencében a baktériumok szuszpendált pelyhekben lebegnek, amit a levegőztetés kever és lát el oxigénnel. A rögzített biofilm a csepegtetőtestes kezelésre jellemző."),
-  O(2, "Melyik a nitrifikáció helyes lefolyása?", "NH₄⁺ → NO₂⁻ → NO₃⁻ (előbb Nitrosomonas, majd Nitrobacter)",
-    ["NH₄⁺ → NO₃⁻ → NO₂⁻ (előbb Nitrobacter, majd Nitrosomonas)", "NO₃⁻ → NO₂⁻ → N₂ (előbb Nitrosomonas, majd Nitrobacter)", "NH₄⁺ → NO₂⁻ → NO₃⁻ (előbb Nitrobacter, majd Nitrosomonas)"],
-    "A Nitrosomonas az ammóniumot nitritté, a Nitrobacter a nitritet nitráttá oxidálja (aerob). A NO₃⁻ → N₂ átalakulás a denitrifikáció (pl. Pseudomonas, Micrococcus)."),
 
   /* ================= Szennyvíziszap (7. DIA) ================= */
   D(3, "Melyik a két fő komponense a biogáznak?", "CH₄ és CO₂",
@@ -350,18 +335,6 @@ const BANK = [
   Z(4, "Hány csurgalékvíz gyűjtő réteget kell kialakítani a hulladéklerakóknál?", "„Inert” és „nem veszélyes” hulladéklerakónál 1-et, a „veszélyes” hulladéklerakónál 2-t.",
     ["„Inert” hulladéklerakónál 1-et, minden más esetben 2-t.", "„Inert”-nél 1-et, „nem veszélyes”-nél 2-t, „veszélyes” hulladéklerakónál pedig 3-at.", "Mindig kettőt kell kialakítani."],
     "Veszélyeshulladék-lerakónál 2 szivárgóréteg kell; az alsó kettős célú: jelzi a szigetelés meghibásodását és gyűjt-elvezet. (Inert lerakónál a szivárgóréteg nem is előírt, a nem veszélyes lerakóknál 1 kell.)"),
-  O(4, "Melyik sorban látja a korszerű hulladékhierarchia elemeit megfelelő sorrendben?", "megelőzés – újrahasználat – újrahasznosítás – energetikai hasznosítás – lerakás",
-    ["megelőzés – újrahasznosítás – újrahasználat – energetikai hasznosítás – lerakás", "újrahasználat – megelőzés – újrahasznosítás – lerakás – energetikai hasznosítás", "megelőzés – újrahasználat – energetikai hasznosítás – újrahasznosítás – lerakás"],
-    "Az EU által is elfogadott ötlépcsős sorrend: 1. megelőzés (reduce), 2. újrahasználat (reuse), 3. újrahasznosítás (recycle), 4. energetikai hasznosítással egybekötött ártalmatlanítás, 5. szakszerű lerakás."),
-  O(4, "Melyik igaz a Variopress hulladékgyűjtő járműre?", "Tömörítőlapos, hidraulikus működésű gép, akár 1:5 tömörítési aránnyal.",
-    ["Forgódobos, csigás működésű gép, akár 1:5 tömörítési aránnyal.", "Tömörítőlapos, hidraulikus működésű gép, kb. 1:2 tömörítési aránnyal.", "Forgódobos, csigás működésű gép, kb. 1:2 tömörítési aránnyal."],
-    "Variopress: tartólap + hidraulikusan mozgatott tömörítőlap, akár 1:5 tömörítés. Rotopress: forgódob belső csigával, folyamatos tömörítés és aprítás, kb. 1:2 tömörítési arány."),
-  O(4, "Melyik állítás nem igaz a hulladéklerakók szigetelése kapcsán?", "A szigetelőrendszer fenékszintje közvetlenül érintkezhet a felszín alatti vízzel.",
-    ["A szigetelőrendszer fenékszintje és a talajvízszint között legalább 1 m távolság kell.", "Vegyes összetételű és veszélyes hulladék lerakónál legalább 2,5 mm vastag geomembrán kell.", "A mesterséges szigetelőréteg permeabilitása jelentősen kisebb legyen, mint a geológiai rétegé."],
-    "Az előírás szerint a szigetelés fenékszintje és a talajvíz között min. 1 m távolság kell. A vegyes és veszélyes lerakónál min. 2,5 mm-es geomembrán és alatta geofizikai monitoringrendszer is szükséges."),
-  O(4, "Melyik nem igaz a kétlépcsős hulladékgyűjtési és szállítási rendszerekre?", "Rövid (5–10 km-es) szállítási távolságnál éri meg, mert nő a járművek fordulószáma.",
-    ["Nagy (50–100 km-es) szállítási távolságnál, átrakóállomások közbeiktatásával alkalmazzák.", "Az átrakóállomáson a hulladék fellazul, ezért ott újra tömöríteni kell.", "A konténereket nagykapacitású teherjárművekkel vagy vagonokkal szállítják tovább."],
-    "Nagy távolságnál a gyűjtőjárművek fordulószáma (akár napi egyre) lecsökkenne, ezért átrakóállomást iktatnak be, ahol a fellazuló hulladékot újra tömörítik, és nagy kapacitású járművekkel, vagonokkal szállítják tovább."),
 
   /* ================= Energiatermelés (9. DIA) ================= */
   D(5, "Milyen melléktermék képződik a biodízel előállítása során?", "glicerin",
@@ -409,12 +382,6 @@ const BANK = [
   Z(5, "Melyik a legnehezebb elem, ami még képződhet a (csillagokban zajló) fúzió során?", "Vas (Fe)",
     ["Hélium (He)", "Ólom (Pb)", "Urán (U)"],
     "A vasig a magfúzió energiát termel; a vasnál nehezebb elemek képződése energiát igényel, ezek csak szupernóva-robbanásokban jönnek létre."),
-  O(5, "Mire alkalmasak az atomerőművekben alkalmazott szabályozó rudak?", "a neutronok elnyelésére, így a láncreakció szabályozására (lassítására)",
-    ["a neutronok lassítására, így a láncreakció gyorsítására", "a neutronok kibocsátására, így a láncreakció beindítására", "a neutronok elnyelésére, így a láncreakció gyorsítására"],
-    "A szabályozó rudak (kadmium, bóracél) elnyelik a neutronokat. Felülről eresztik be őket a reakciótérbe; a kiemelés mértékével szabályozható a láncreakció és a termelt energia mennyisége."),
-  O(5, "Egy triglicerid molekula átészterezéséhez (biodízelgyártás) hány metanol molekula kell?", "3 metanol molekula",
-    ["1 metanol molekula", "2 metanol molekula", "6 metanol molekula"],
-    "1 triglicerid + 3 MeOH → 3 zsírsav-metilészter (biodízel) + 1 glicerin, lúgos (sav- vagy enzim-) katalízissel: a triglicerid mindhárom zsírsav-észterkötéséhez egy-egy metanol kell."),
 
   /* ================= Zaj- és rezgésvédelem (10. DIA) ================= */
   D(6, "Mely frekvenciatartományban a legérzékenyebb az emberi fül?", "3-4 kHz környékén",
@@ -444,9 +411,6 @@ const BANK = [
   D(6, "Melyik sor helyes?", "1 phon = 1 dB 1 kHz frekvencián",
     ["1 phon = 1 dB 100 Hz frekvencián", "1 phon = 10 dB 1 kHz frekvencián", "1 phon = 10 dB 100 Hz frekvencián"],
     "A phon a hangosságszint mértékegysége: 1000 Hz-en a dB-ben mért hangintenzitásszint megegyezik az érzékelt hangosságszinttel (phon-skála)."),
-  O(6, "Melyik a frekvencia definíciója?", "Az egy másodpercre eső teljes rezgések száma, vagyis a periódusidő reciproka.",
-    ["A hangrezgések által a közegben keltett nyomás nagysága.", "A hang által egy teljes rezgés alatt megtett távolság.", "Az egységnyi felületen, egységnyi idő alatt áthaladó hangenergia."],
-    "Frekvencia: f = 1/T [Hz]. A rezgés alatt megtett távolság a hullámhossz (λ = c/f), a keltett nyomás a hangnyomás [Pa], az áthaladó energia a hangintenzitás [W/m²]."),
 
   /* ================= Légkör, levegő (korábbi ZH) ================= */
   Z(7, "Mennyi lenne a légkör O₂ koncentrációja a század végére, ha a CO₂ koncentráció elérné az 500 ppm-et?", "~21%",
@@ -484,10 +448,10 @@ function prep(item) {
 
 /* ---- kezdőképernyő ---- */
 const MODES = {
-  zh60: { label: "ZH-kör (60 kérdés)", desc: "60 véletlen kérdés a teljes bankból; a feltöltött kérdések elsőbbséget kapnak (nagyobb eséllyel kerülnek bele), mellettük a korábbi ZH és néhány saját kérdés is előfordulhat." },
-  full: { label: "Teljes: feltöltött + korábbi ZH", desc: "Az összes feltöltött kérdés és a korábbi ZH-átirat kérdései, saját kérdések nélkül." },
+  zh60: { label: "ZH-kör (60 kérdés)", desc: "60 véletlen kérdés a teljes bankból; a korábbi ZH kérdéseinek van a legnagyobb esélye bekerülni, utánuk a feltöltött kérdéseknek." },
+  full: { label: "Teljes: mind a 85 kérdés", desc: "Az összes korábbi ZH-s és feltöltött kérdés." },
 };
-const WEIGHT = { doc: 3, zh: 2, own: 1 };
+const WEIGHT = { zh: 4, doc: 2 };
 const ROUND = 60;
 function weightedPick(pool, n) {
   /* súlyozott mintavétel visszatevés nélkül (Efraimidis–Spirakis) */
@@ -512,7 +476,7 @@ function showStart() {
     return h("label", { class: "chip" }, inp, h("span", {}, MODES[m].label));
   });
   const shuf = h("input", { type: "checkbox", id: "shuffle", checked: true });
-  const inMode = b => mode === "full" ? b.src !== "own" : true;
+  const inMode = b => true;
   const pool = () => BANK.filter(b => inMode(b) && boxes[b.t].checked);
   const go = h("button", { class: "btn", type: "button", id: "startBtn", onclick: () => {
     let items = pool();
@@ -534,7 +498,7 @@ function showStart() {
   app.replaceChildren(
     h("div", { class: "card" },
       h("h1", {}, "2. ZH gyakorló"),
-      h("p", { class: "lead" }, `${BANK.length} feleletválasztós kérdés a 2. ZH anyagából (5–10. diasor): ${cnt("doc")} feltöltött kérdés, ${cnt("zh")} a korábbi ZH átiratából és ${cnt("own")} saját, az előadások alapján írt kérdés. Minden válasz után megkapod a helyes megoldást.`),
+      h("p", { class: "lead" }, `${BANK.length} feleletválasztós kérdés a 2. ZH anyagából (5–10. diasor): ${cnt("zh")} a korábbi ZH átiratából és ${cnt("doc")} feltöltött kérdés. Minden válasz után megkapod a helyes megoldást.`),
       h("div", {},
         h("div", { class: "group-label", style: "margin-bottom:10px" }, "Mód"),
         h("div", { class: "chips" }, modeChips),
